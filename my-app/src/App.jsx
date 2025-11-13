@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Login from "./pages/Login";
 import RegisterStep1 from "./pages/RegisterStep1";
@@ -8,6 +8,18 @@ import Dashboard from "./pages/Dashboard";
 import ForgotPassword from "./pages/ForgotPassword";
 import { useAuth } from "./context/AuthContext";
 import { Box } from "@chakra-ui/react";
+import { setApiBaseUrl } from "./config/apiConfig";
+
+// ============================================
+// CONFIGURE YOUR BACKEND URL HERE
+// ============================================
+// Set the backend API URL that your app should communicate with
+// Examples:
+//   - Local development: 'http://localhost:4000/api'
+//   - Production: 'https://api.yourdomain.com/api'
+//   - Custom server: 'https://your-backend-server.com/api'
+const BACKEND_URL = 'http://localhost:4000/api';
+// ============================================
 
 function PrivateRoute({ children }) {
   const { user } = useAuth();
@@ -51,5 +63,10 @@ function AppContent() {
 }
 
 export default function App() {
+  // Initialize the backend URL when the app starts
+  useEffect(() => {
+    setApiBaseUrl(BACKEND_URL);
+  }, []);
+
   return <AppContent />;
 }

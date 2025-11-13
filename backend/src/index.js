@@ -1,12 +1,17 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import authRoutes from './routes/auth.js';
 import protectedRoutes from './routes/protected.js';
 import { testSupabaseConnection } from './utils/testSupabaseConnection.js';
 import { query } from './db/index.js';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -98,13 +103,27 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes
+// Routes - API routes must come before static file serving
 app.use('/api/auth', authRoutes);
 app.use('/api/protected', protectedRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
+});
+
+// Serve static files from the React app build directory
+const frontendDistPath = path.join(__dirname, '../../my-app/dist');
+app.use(express.static(frontendDistPath));
+
+// Catch-all handler: send back React's index.html file for client-side routing
+// This must be after all API routes and static file serving
+app.get('*', (req, res) => {
+  // Don't serve index.html for API routes
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Route not found' });
+  }
+  res.sendFile(path.join(frontendDistPath, 'index.html'));
 });
 
 // Error handling middleware
@@ -114,11 +133,6 @@ app.use((err, req, res, next) => {
     error: err.message || 'Internal server error',
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
   });
-});
-
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({ error: 'Route not found' });
 });
 
 // Cleanup incomplete registrations every 5 minutes

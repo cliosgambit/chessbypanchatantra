@@ -1,13 +1,6 @@
-const API_BASE_URL = (
-  import.meta.env?.VITE_API_URL ?? 'http://localhost:4000/api'
-).replace(/\/$/, '');
+import { getApiUrl } from '../config/apiConfig';
 
 const SESSION_KEY = 'auth_session_v1';
-
-function getApiUrl(path = '') {
-  const sanitized = path.startsWith('/') ? path.slice(1) : path;
-  return `${API_BASE_URL}/${sanitized}`;
-}
 
 function saveSession(session) {
   localStorage.setItem(SESSION_KEY, JSON.stringify(session));
