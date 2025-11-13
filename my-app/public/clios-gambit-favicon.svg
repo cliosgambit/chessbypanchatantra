@@ -1,0 +1,15 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fgBoard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2A6C"/>
+      <stop offset="100%" stop-color="#274B74"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="100" height="100" rx="18" ry="18" fill="url(#fgBoard)"/>
+  <path
+    fill="#E2E8F8"
+    d="M86 94H42c0-12.7 7.4-20.6 17-26-5-7-6.9-16.5-3.9-24 3.8-9.2 12.4-16 22.9-19.1l-5.5 19c7.2-3.5 13.8-3.2 20 0l5.5 18.3-12.4 4.7c5.8 5.4 9.4 13.4 9.4 23.1 0 1.4-.3 2.7-.5 3.9z"
+  />
+  <circle cx="72" cy="58" r="4.5" fill="#1A2A6C"/>
+</svg>
+

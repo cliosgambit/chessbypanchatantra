@@ -1,0 +1,34 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="boardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2A6C"/>
+      <stop offset="50%" stop-color="#2E5077"/>
+      <stop offset="100%" stop-color="#4B79A1"/>
+    </linearGradient>
+    <linearGradient id="knightGradient" x1="30%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#CBD5F5" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="boardClip">
+      <rect x="20" y="20" width="200" height="200" rx="28" ry="28"/>
+    </clipPath>
+  </defs>
+  <rect x="20" y="20" width="200" height="200" rx="28" ry="28" fill="url(#boardGradient)"/>
+  <g clip-path="url(#boardClip)" opacity="0.35">
+    <rect x="-40" y="40" width="120" height="120" transform="rotate(-45 20 100)" fill="#0B1428"/>
+    <rect x="100" y="40" width="120" height="120" transform="rotate(-45 160 100)" fill="#0F1C35"/>
+    <rect x="30" y="-30" width="120" height="120" transform="rotate(-45 90 30)" fill="#1F2F54"/>
+  </g>
+  <path
+    fill="url(#knightGradient)"
+    d="M165 184h-90c0-17 9.3-27.6 21-35a55 55 0 0 1-8.7-30.1c0-18.8 13.1-37.2 32.2-47.1l-7.2 24.8c8.6-5.7 17.8-6.3 26.4-4.2l11.9 2.9 7.4 24.6-16.8 6.3a46 46 0 0 1 9.8 27.8c0 10.6-2.7 19.2-6 30z"
+  />
+  <path
+    fill="#1A2A6C"
+    d="M156 118.2c-9.6-9.2-20.7-12-32.4-6.5l6.6-22.7c-11 6.3-18.7 14.5-22.5 25.4-4.3 12.2-1.6 26.6 5.9 37.3-11.8 4.3-20.6 14-22.6 25.8h82.6c3.3-9.4 4.9-18.6 2.3-28.8a45.4 45.4 0 0 0-20-30.5z"
+    opacity="0.18"
+  />
+  <circle cx="140" cy="114" r="7.5" fill="#1A2A6C"/>
+  <rect x="77" y="184" width="86" height="12" rx="6" fill="#0B1428" opacity="0.45"/>
+</svg>
+

@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Login {
+  id        String         @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  username  String         @unique
+  emailId   String         @unique @map("email_id") @db.Text
+  password  String
+  role      String         @default("user")
+  createdAt DateTime       @default(dbgenerated("now()")) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime       @default(dbgenerated("now()")) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  otpRequests   OtpRequest[]
+  refreshTokens RefreshToken[]
+
+  @@map("login")
+}
+
+model OtpRequest {
+  id         String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  loginId    String?   @map("login_id") @db.Uuid
+  login      Login?    @relation(fields: [loginId], references: [id], onDelete: SetNull)
+  emailId    String    @map("email_id") @db.Text
+  otpCode    String    @map("otp_code")
+  purpose    String    @default("login")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(dbgenerated("now()")) @map("created_at") @db.Timestamptz(6)
+
+  @@index([emailId, purpose])
+  @@map("otp_requests")
+}
+
+model Registration {
+  id              String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  username        String    @unique
+  name            String
+  phoneNumber     String?   @map("phone_number")
+  emailId         String    @unique @map("email_id") @db.Text
+  chessComId      String?   @map("chess_com_id")
+  profileImageUrl String?   @map("profile_image_url")
+  createdAt       DateTime  @default(dbgenerated("now()")) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(dbgenerated("now()")) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("register")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  loginId   String   @map("login_id") @db.Uuid
+  login     Login    @relation(fields: [loginId], references: [id], onDelete: Cascade)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime @default(dbgenerated("now()")) @map("created_at") @db.Timestamptz(6)
+
+  @@index([loginId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
